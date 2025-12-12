@@ -1,0 +1,32 @@
+api:
+  dashboard: true
+  insecure: true  # Dashboard on port 8080 (local dev only)
+
+entryPoints:
+  web:
+    address: ":80"
+    # Redirect HTTP to HTTPS
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+    http:
+      tls:
+        options: default
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false  # Only expose services with traefik.enable=true
+    network: traefik-public
+  file:
+    filename: /certs/tls.yml
+    watch: true
+
+log:
+  level: INFO
+
+accessLog: {}

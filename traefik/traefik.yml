@@ -21,6 +21,7 @@ providers:
   docker:
     endpoint: "unix:///var/run/docker.sock"
     exposedByDefault: false  # Only expose services with traefik.enable=true
+    watch: true
     network: traefik-public
   file:
     filename: /certs/tls.yml
